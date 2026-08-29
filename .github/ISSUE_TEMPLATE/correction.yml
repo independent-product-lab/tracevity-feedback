@@ -1,0 +1,37 @@
+name: Factual correction
+description: Report a bounded factual or citation issue in Tracevity's public material.
+title: "Correction: "
+labels:
+  - correction
+body:
+  - type: markdown
+    attributes:
+      value: Never include production traces, prompts, outputs, credentials, customer data, private code, or personal information.
+  - type: input
+    id: public_url
+    attributes:
+      label: Public Tracevity URL
+      placeholder: https://tracevity.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: current_claim
+    attributes:
+      label: Current public claim
+      description: Quote only the smallest relevant public passage.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction and primary evidence
+      description: Explain the correction and link current primary documentation.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Data boundary
+      options:
+        - label: I have not included private traces, credentials, customer data, prompts, outputs, private code, logs, or personal information.
+          required: true
