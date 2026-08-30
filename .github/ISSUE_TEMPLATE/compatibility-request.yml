@@ -1,0 +1,54 @@
+name: Format or compatibility request
+description: Request a currently unsupported trace format, declaration, or compatibility path.
+title: "Compatibility request: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Link public documentation only. Never attach private or production
+        traces, prompts, outputs, tool arguments/results, credentials, customer data, source code,
+        personal/payment data, or sensitive logs. A request is evidence of interest, not a promise
+        that Tracevity will add an adapter.
+  - type: input
+    id: system_or_format
+    attributes:
+      label: System or trace format
+      placeholder: Public product, runtime, standard, or export format name
+    validations:
+      required: true
+  - type: input
+    id: public_documentation
+    attributes:
+      label: Primary public documentation
+      description: Link the current official specification or vendor export documentation.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      options:
+        - Inspector input declaration
+        - Trace-format or schema coverage
+        - Compatibility mapping
+        - Export or portability evidence
+        - Other bounded compatibility request
+    validations:
+      required: true
+  - type: textarea
+    id: reconstruction_job
+    attributes:
+      label: Reconstruction job
+      description: Describe the evidence question or use case without including any real trace content.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: I linked only public documentation and included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
+          required: true

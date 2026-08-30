@@ -1,0 +1,53 @@
+name: Gate or CI question
+description: Ask a bounded question about Tracevity Gate behavior or CI integration.
+title: "Gate / CI: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Use only fully synthetic suites, manifests, reports, and command
+        output. Never post private or production traces, prompts, outputs, credentials, customer
+        data, source code, repository logs, personal/payment data, or sensitive CI logs. Report
+        vulnerabilities privately.
+  - type: input
+    id: version
+    attributes:
+      label: Tracevity version
+      placeholder: tracevity 0.5.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Question area
+      options:
+        - Gate Suite configuration
+        - Replayable baseline behavior
+        - Sealed-report comparability
+        - Policy, waiver, verdict, or exit code
+        - GitHub Actions or other CI integration
+        - Requirements or binding declaration
+        - Other Gate behavior
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and synthetic context
+      description: Include only the minimum synthetic context needed to understand the question.
+    validations:
+      required: true
+  - type: input
+    id: public_artifact
+    attributes:
+      label: Public Tracevity artifact or documentation URL
+      placeholder: https://tracevity.com/...
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Data boundary
+      options:
+        - label: I used only fully synthetic information and included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
+          required: true

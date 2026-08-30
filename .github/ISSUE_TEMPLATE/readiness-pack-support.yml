@@ -1,0 +1,41 @@
+name: Readiness Pack or commercial support
+description: Ask a general public question about the Readiness Pack, sample, checkout, policy, or fulfillment.
+title: "Readiness Pack: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Do not post email addresses, payment/order/session IDs, receipts,
+        configuration selections, private traces, prompts, outputs, credentials, customer data,
+        source code, or sensitive logs. For an order-specific matter, contact support@tracevity.com
+        with the minimum information needed; never publish it here. Report vulnerabilities privately.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Product scope or evidence boundary
+        - Free sample Pack
+        - Configuration options
+        - Checkout availability or behavior
+        - Fulfillment or download behavior
+        - Refund policy
+        - General commercial question
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: General public question
+      description: Do not include order-specific, personal, payment, trace, or customer information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_question
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: This is a general public question with no order/session ID, email, payment data, private configuration, trace content, source code, or sensitive log.
+          required: true

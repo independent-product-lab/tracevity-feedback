@@ -4,6 +4,12 @@ title: "Docs: "
 labels:
   - documentation
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Never post private or production traces, prompts, outputs, tool
+        arguments/results, credentials, customer data, source code, personal/payment data, or
+        sensitive logs. Report vulnerabilities through the private Security flow instead.
   - type: input
     id: public_url
     attributes:
@@ -26,5 +32,5 @@ body:
     attributes:
       label: Data boundary
       options:
-        - label: I have not included private traces, credentials, customer data, prompts, outputs, private code, logs, or personal information.
+        - label: I included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
           required: true

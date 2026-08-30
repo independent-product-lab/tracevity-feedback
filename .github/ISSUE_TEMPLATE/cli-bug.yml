@@ -1,5 +1,5 @@
 name: CLI bug
-description: Report a reproducible Tracevity CLI problem with a synthetic or minimized example.
+description: Report a reproducible Tracevity CLI problem using a fully synthetic example.
 title: "CLI bug: "
 labels:
   - cli
@@ -7,7 +7,11 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Use only synthetic or safely minimized inputs. Never upload production traces or sensitive logs.
+      value: >-
+        This issue is public. Use only fully synthetic inputs. Never post private or production
+        traces, prompts, outputs, tool arguments/results, credentials, customer data, source code,
+        personal information, payment details, or sensitive logs. Report vulnerabilities through
+        the private Security flow instead.
   - type: input
     id: version
     attributes:
@@ -31,7 +35,7 @@ body:
     id: reproduction
     attributes:
       label: Minimal synthetic reproduction
-      description: Include bounded commands and sanitized output only.
+      description: Include bounded commands and synthetic output only; do not attach a private or production file.
     validations:
       required: true
   - type: textarea
@@ -51,5 +55,5 @@ body:
     attributes:
       label: Data boundary
       options:
-        - label: I used only synthetic or safely minimized information and included no secrets or private data.
+        - label: I used only fully synthetic information and included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
           required: true

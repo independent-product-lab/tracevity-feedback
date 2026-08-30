@@ -1,0 +1,52 @@
+name: Vendor documentation update
+description: Flag a material change in public vendor or standards documentation reviewed by Tracevity.
+title: "Vendor docs update: "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public and starts a review; it does not automatically change accepted
+        Tracevity claims. Link public primary documentation only. Never post private traces,
+        prompts, outputs, credentials, customer data, source code, personal/payment data, or
+        sensitive logs. Report vulnerabilities privately.
+  - type: input
+    id: system
+    attributes:
+      label: Vendor, system, or standard
+    validations:
+      required: true
+  - type: input
+    id: primary_url
+    attributes:
+      label: Updated primary documentation URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: locator
+    attributes:
+      label: Page, section, version, or release locator
+      description: Identify the smallest public location that establishes the change.
+    validations:
+      required: true
+  - type: textarea
+    id: bounded_change
+    attributes:
+      label: Bounded change summary
+      description: Summarize the documented semantic change without copying a whole document.
+    validations:
+      required: true
+  - type: input
+    id: tracevity_url
+    attributes:
+      label: Possibly affected Tracevity URL
+      placeholder: https://tracevity.com/...
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: I used only bounded public documentation and included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
+          required: true

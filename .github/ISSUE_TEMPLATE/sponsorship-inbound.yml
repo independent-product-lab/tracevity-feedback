@@ -1,0 +1,50 @@
+name: Sponsorship or inbound inquiry
+description: Open a bounded public sponsorship, partnership, research, vendor, or press inquiry.
+title: "Inbound: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Do not post personal contact information, confidential proposals,
+        pricing or contract terms, credentials, customer data, private source code, private traces,
+        prompts, outputs, or sensitive logs. Keep the inquiry bounded and use your GitHub account
+        for follow-up. Report vulnerabilities privately.
+  - type: dropdown
+    id: inquiry_type
+    attributes:
+      label: Inquiry type
+      options:
+        - Sponsorship
+        - Partnership
+        - Research collaboration
+        - Vendor inquiry
+        - Press or media
+        - Other public inbound inquiry
+    validations:
+      required: true
+  - type: input
+    id: public_entity
+    attributes:
+      label: Public organization or project name
+      description: Optional; do not include a personal email, phone number, or private identity.
+  - type: input
+    id: public_url
+    attributes:
+      label: Public website or project URL
+      placeholder: https://...
+  - type: textarea
+    id: inquiry
+    attributes:
+      label: Bounded public inquiry
+      description: Exclude confidential terms, private customer details, and personal contact information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: I included no personal contact details, confidential terms, private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
+          required: true
