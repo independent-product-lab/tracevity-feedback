@@ -1,0 +1,40 @@
+name: Unsupported trace representation
+description: Request support for one exact runtime, exporter, format, and version representation.
+title: "Trace representation request: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public and records product demand, not an implementation promise. Link public
+        documentation only. Never attach a private or production trace, prompt, output, tool value,
+        credential, customer data, source code, personal information, or sensitive log.
+  - type: input
+    id: representation
+    attributes:
+      label: Runtime, exporter, format, and version
+      placeholder: Exact public representation and version
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: Primary public export/schema documentation
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: reconstruction_job
+    attributes:
+      label: Reconstruction requirement
+      description: Explain the evidence job without including any real trace content.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: I linked only public documentation and included no private trace, prompt, output, tool value, credential, customer data, source code, personal information, or sensitive log.
+          required: true

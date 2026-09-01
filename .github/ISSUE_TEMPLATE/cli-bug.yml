@@ -1,5 +1,5 @@
-name: CLI bug
-description: Report a reproducible Tracevity CLI problem using a fully synthetic example.
+name: Public CLI install or command problem
+description: Report an install failure or reproducible CLI problem using public or synthetic data.
 title: "CLI bug: "
 labels:
   - cli
@@ -24,10 +24,13 @@ body:
     attributes:
       label: Command
       options:
+        - pip install tracevity==0.5.0
+        - capture otlp
+        - evidence github issue-comment
         - inspect
         - traces list
+        - report render
         - gate
-        - installation or packaging
         - other public CLI behavior
     validations:
       required: true
@@ -35,7 +38,7 @@ body:
     id: reproduction
     attributes:
       label: Minimal synthetic reproduction
-      description: Include bounded commands and synthetic output only; do not attach a private or production file.
+      description: Include bounded commands and public or synthetic output only. A value-minimized Tracevity machine report may be attached only after you inspect and redact it; never attach a trace or evidence input.
     validations:
       required: true
   - type: textarea
@@ -55,5 +58,5 @@ body:
     attributes:
       label: Data boundary
       options:
-        - label: I used only fully synthetic information and included no private traces, prompts, outputs, credentials, customer data, source code, personal/payment data, or sensitive logs.
+        - label: I used only public or fully synthetic information. Any machine report was inspected and redacted, and I included no trace/evidence input, prompt, output, credential, customer data, source code, personal/payment data, or sensitive log.
           required: true

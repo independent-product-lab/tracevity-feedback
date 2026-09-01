@@ -1,0 +1,40 @@
+name: Unsupported destination adapter
+description: Request one bounded read-only destination-evidence adapter using public documentation.
+title: "Destination adapter request: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public and records product demand, not an implementation promise. Link public
+        provider documentation only. Never post private traces, provider records, URLs, credentials,
+        customer data, source code, personal information, or sensitive logs.
+  - type: input
+    id: destination
+    attributes:
+      label: Destination system and object
+      placeholder: Provider plus exact object or operation
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: Primary public API documentation
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: reconstruction_job
+    attributes:
+      label: Reconstruction job
+      description: State what externally observable fact the adapter should corroborate and which stable identifier could correlate it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Public-data boundary
+      options:
+        - label: I linked only public documentation and included no private trace, provider record, URL, credential, customer data, source code, personal information, or sensitive log.
+          required: true

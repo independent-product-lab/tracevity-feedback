@@ -1,0 +1,47 @@
+name: GitHub evidence adapter problem
+description: Report a bounded problem with the read-only GitHub issue-comment evidence adapter.
+title: "GitHub adapter: "
+labels:
+  - cli
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Never post a GitHub token, raw comment body, private repository name,
+        private URL, trace/evidence input, prompt, output, customer data, source code, personal data,
+        or sensitive log. Report vulnerabilities through the private Security flow.
+  - type: input
+    id: version
+    attributes:
+      label: Tracevity version
+      placeholder: tracevity 0.5.0
+    validations:
+      required: true
+  - type: dropdown
+    id: behavior
+    attributes:
+      label: Problem area
+      options:
+        - Public comment read without a token
+        - Token environment-variable behavior
+        - Provider response or error handling
+        - Evidence envelope or digest
+        - Exact comment-ID correlation
+        - Other GitHub adapter behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Public or synthetic reproduction
+      description: Use a public demo object or synthetic identifiers. A redacted machine report is acceptable; do not attach a trace or evidence input.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Data boundary
+      options:
+        - label: I included no token, raw comment body, private repository or URL, trace/evidence input, prompt, output, customer data, source code, personal data, or sensitive log.
+          required: true
