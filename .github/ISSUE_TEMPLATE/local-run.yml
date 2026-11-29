@@ -1,0 +1,60 @@
+name: Share a local Tracevity run
+description: Optionally report an outcome or blocker without sharing your trace or evidence.
+title: "Local Tracevity run: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public. Report only the categories below. Keep private details out of the
+        title. Do not attach traces, evidence, commands, reports, prompts, customer data,
+        credentials, screenshots, or logs. Report security problems privately.
+  - type: dropdown
+    id: version
+    attributes:
+      label: CLI version
+      options:
+        - Tracevity 0.5.10
+        - Another version
+        - Installation did not finish
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: What you checked
+      options:
+        - Public synthetic fixture
+        - My own trace
+    validations:
+      required: true
+  - type: dropdown
+    id: run
+    attributes:
+      label: Run type
+      options:
+        - First local run
+        - Repeat local run
+        - CI run
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome or first blocker
+      options:
+        - Completed with an external effect established
+        - Completed and found a gap in the evidence
+        - Blocked by download or installation
+        - Blocked by trace declaration or input format
+        - Blocked by finding or matching destination evidence
+        - Blocked by report interpretation
+        - Other blocker
+    validations:
+      required: true
+  - type: checkboxes
+    id: private_content
+    attributes:
+      label: Public feedback
+      options:
+        - label: I included only outcome categories and kept private details out of the title.
+          required: true

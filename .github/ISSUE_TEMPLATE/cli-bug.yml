@@ -16,7 +16,7 @@ body:
     id: version
     attributes:
       label: Tracevity version
-      placeholder: tracevity 0.5.0
+      placeholder: tracevity 0.5.10
     validations:
       required: true
   - type: dropdown
@@ -24,7 +24,7 @@ body:
     attributes:
       label: Command
       options:
-        - pip install tracevity==0.5.0
+        - Installation from PyPI
         - capture otlp
         - evidence github issue-comment
         - inspect
